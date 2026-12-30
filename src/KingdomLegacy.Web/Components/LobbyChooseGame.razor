@@ -1,6 +1,6 @@
-﻿<lead>What do you want to do?</lead>
+﻿<p class="lead">What do you want to do?</p>
 
-<div class="d-flex flex-column mb-3">
+<div class="d-flex flex-column mb-3 lobby-actions">
     <Button Class="m-2 text-start" Type="ButtonType.Link" Color="ButtonColor.Success" Disabled="@(Lobby.Game.IsInitialized != true)" @onclick=ContinueGame>Continue</Button>
     <Button Class="m-2 text-start" Type="ButtonType.Link" Color="ButtonColor.Success" @onclick="LoadGame">Load game</Button>
     <Button Class="m-2 text-start" Type="ButtonType.Link" Color="ButtonColor.Warning" @onclick=NewGame>New game</Button>

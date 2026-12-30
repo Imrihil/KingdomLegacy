@@ -1,8 +1,8 @@
 ﻿@inject IStorage Storage
 
-<lead>Upload the saved file, Your Grace.</lead>
+<p class="lead">Upload the saved file, Your Grace.</p>
 
-<div class="d-flex flex-column mb-3">
+<div class="d-flex flex-column mb-3 lobby-actions">
     <InputFile class="m-2 btn btn-success" title="Load game" OnChange="LoadGame" accept=".save" />
     <Button Class="m-2 text-start" Type="ButtonType.Button" Color="ButtonColor.Danger" @onclick="ChooseGame">Cancel</Button>
 </div>

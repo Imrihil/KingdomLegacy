@@ -1,21 +1,29 @@
-﻿<lead>
-    <h3>Hear ye, noble traveler!</h3>
-    <div class="mb-1">
-        <p class="mb-0">By decree of the Kingdom, we humbly request thy consent to store enchanted crumbs (called cookies) upon thy device.</p>
-        <p class="mb-0">They aid our scribes in crafting a smoother journey through these digital lands.</p>
+﻿@* AI-generated: compact bottom cookie-consent bar replacing the large banner (readability fixes). *@
+<div class="cookie-bar" role="region" aria-label="Cookie consent">
+    <div class="cookie-bar-text">
+        <p class="mb-0"><strong>Hear ye, noble traveler!</strong> We store enchanted crumbs (cookies) on thy device to save thy kingdom and settings.</p>
+        @if (_declined)
+        {
+            <p class="mb-0">Without thy consent we cannot save thy progress. Accept to proceed with honor and comfort, or close this page.</p>
+        }
     </div>
-    <div class="mb-1">
-        <p class="mb-0">Pray, click “Accept” to proceed with honor and comfort.</p>
+    <div class="d-flex gap-2 flex-shrink-0">
+        <Button Color="ButtonColor.Success" @onclick=AcceptCookies>Accept cookies</Button>
+        @if (!_declined)
+        {
+            <Button Color="ButtonColor.Secondary" @onclick=Decline>Decline</Button>
+        }
     </div>
-</lead>
-
-<div class="d-flex flex-column mb-3">
-    <Button Class="m-2 text-start" Type="ButtonType.Link" Color="ButtonColor.Success" @onclick=AcceptCookies>Accept cookies</Button>
 </div>
 
 @code {
     [Parameter, EditorRequired]
     public Lobby Lobby { get; set; }
+
+    private bool _declined;
+
+    private void Decline() =>
+        _declined = true;
 
     private async Task AcceptCookies() =>
         await Lobby.CookiesAccepted();

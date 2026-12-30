@@ -68,7 +68,6 @@
     font-weight: bold;
     margin: auto;
     width: 100% !important;
-    min-width: 1600px;
     height: 8rem;
     top: 13rem;
 }
@@ -77,8 +76,8 @@
         content: var(--blazor-load-percentage-text, "Loading");
     }
 
-.modal {
-    min-width: 1600px;
+.modal-dialog {
+    max-width: min(1600px, calc(100vw - 1rem));
 }
 
 code {
@@ -200,3 +199,78 @@ code {
 .carousel-control-prev /*, .carousel-indicators */ {
     filter: invert(0%) !important;
 }
+
+/* AI-generated: responsive lobby, compact cookie bar and larger touch targets (readability fixes). */
+body.play-stage,
+body.play-stage #app {
+    min-width: 1600px;
+}
+
+.lobby-container {
+    width: 100%;
+    max-width: 1296px;
+    overflow-wrap: break-word;
+}
+
+    .lobby-container a {
+        overflow-wrap: anywhere;
+    }
+
+.lobby-actions {
+    max-width: 34rem;
+}
+
+    .lobby-actions .btn,
+    .lobby-actions input {
+        min-height: 3rem;
+    }
+
+    .lobby-actions .btn {
+        font-size: 1.125rem;
+    }
+
+.cookie-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bs-body-bg);
+    border-top: 1px solid var(--bs-border-color);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+}
+
+    .cookie-bar .btn {
+        min-height: 2.75rem;
+    }
+
+.cookie-bar-text {
+    flex: 1 1 16rem;
+}
+
+.cookie-bar-spacer {
+    height: 13rem;
+}
+
+@media (min-width: 768px) {
+    .cookie-bar-spacer {
+        height: 7rem;
+    }
+}
+
+.theme-switcher-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+}
+
+    .theme-switcher-wrap button {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }

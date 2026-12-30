@@ -13,7 +13,7 @@
 }
 else
 {
-    <div class="mx-auto px-8" style="width: 1296px;">
+    <div class="lobby-container mx-auto px-3 px-md-4">
         @if (Lobby.Stage == LobbyStage.AcceptCookies)
         {
             <LobbyAcceptCookies Lobby="Lobby" />
@@ -35,6 +35,10 @@ else
             <LobbyNewGame Lobby="Lobby" />
         }
         <Readme />
+        @if (Lobby.Stage == LobbyStage.AcceptCookies)
+        {
+            <div class="cookie-bar-spacer" aria-hidden="true"></div>
+        }
     </div>
 }
 

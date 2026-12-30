@@ -7,7 +7,7 @@
 
 <BlazorBootstrapLayout StickyHeader="true">
     <HeaderSection>
-        <div class="w-100 d-flex flex-row">
+        <div class="w-100 d-flex flex-row flex-wrap align-items-center">
             <h2 class="me-3 my-auto">@(string.IsNullOrEmpty(Game.KingdomName) ? "Kingdom Legacy" : Game.KingdomName)</h2>
             @if (Lobby.Stage == LobbyStage.Play)
             {
@@ -19,7 +19,10 @@
                     Exit
                 </Button>
             }
-            <ThemeSwitcher Class="ps-3 ps-lg-2 my-auto" />
+            <div class="theme-switcher-wrap" title="Toggle theme">
+                <span class="d-none d-lg-inline">Theme</span>
+                <ThemeSwitcher Class="ps-1 my-auto" />
+            </div>
         </div>
     </HeaderSection>
 
@@ -35,6 +38,7 @@
 @code {
     private Game Game => Lobby.Game;
     private IDisposable? _subscription;
+    private bool? _playViewport;
 
     public void Dispose() =>
         _subscription?.Dispose();
@@ -43,6 +47,18 @@
     {
         _subscription = Lobby.Subscribe(_ => StateHasChanged());
         base.OnInitialized();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var isPlay = Lobby.Stage == LobbyStage.Play;
+        if (_playViewport != isPlay)
+        {
+            _playViewport = isPlay;
+            await JS.InvokeVoidAsync("setPlayViewport", isPlay);
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
     }
 
     private async Task Download()
